@@ -60,7 +60,7 @@ const tripsUpdateTrip = async (req, res) => {
                 image: req.body.image,
                 description: req.body.description
             },
-            { new: true }
+            { returnDocument: 'after' }
         );
         if (!trip) {
             return res.status(404).json({ message: 'Trip not found' });

@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TripListingComponent } from './trip-listing/trip-listing.component';
+// import { TripListingComponent } from './trip-listing/trip-listing.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TripListingComponent],
+  imports: [RouterOutlet], //TripListingComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
