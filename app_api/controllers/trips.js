@@ -26,4 +26,62 @@ const tripsFind = async (req, res) => {
     }
 };
 
-module.exports = { tripsList, tripsFind };
+// POST: /api/trips - adds a new trip
+const tripsAddTrip = async (req, res) => {
+    try {
+        const trip = await Trip.create({
+            code: req.body.code,
+            name: req.body.name,
+            length: req.body.length,
+            start: req.body.start,
+            resort: req.body.resort,
+            perPerson: req.body.perPerson,
+            image: req.body.image,
+            description: req.body.description
+        });
+        res.status(201).json(trip);
+    } catch (err) {
+        res.status(400).json({ message: err.message });
+    }
+};
+
+// PUT: /api/trips/:tripCode - updates an existing trip
+const tripsUpdateTrip = async (req, res) => {
+    try {
+        const trip = await Trip.findOneAndUpdate(
+            { code: req.params.tripCode },
+            {
+                code: req.body.code,
+                name: req.body.name,
+                length: req.body.length,
+                start: req.body.start,
+                resort: req.body.resort,
+                perPerson: req.body.perPerson,
+                image: req.body.image,
+                description: req.body.description
+            },
+            { new: true }
+        );
+        if (!trip) {
+            return res.status(404).json({ message: 'Trip not found' });
+        }
+        res.status(200).json(trip);
+    } catch (err) {
+        res.status(400).json({ message: err.message });
+    }
+};
+
+// DELETE: /api/trips/:tripCode - removes a trip
+const tripsDeleteTrip = async (req, res) => {
+    try {
+        const trip = await Trip.findOneAndDelete({ code: req.params.tripCode });
+        if (!trip) {
+            return res.status(404).json({ message: 'Trip not found' });
+        }
+        res.status(200).json(trip);
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+};
+
+module.exports = { tripsList, tripsFind, tripsAddTrip, tripsUpdateTrip, tripsDeleteTrip };
